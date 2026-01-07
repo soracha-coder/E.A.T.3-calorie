@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Calorie Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="badge">AI • Health</div>
+      <h1>AI วิเคราะห์แคลอรี่ที่ควรได้รับต่อวัน</h1>
+      <p class="subtitle">
+        กรอกข้อมูลพื้นฐาน แล้วระบบจะคำนวณ <b>BMR</b> และ <b>TDEE</b> ให้แบบทันที
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>ข้อมูลผู้ใช้</h2>
+
+      <div class="grid">
+        <div class="field">
+          <label for="age">อายุ (ปี)</label>
+          <input type="number" id="age" min="1" max="120" placeholder="เช่น 16" required />
+          <small class="hint">1–120 ปี</small>
+        </div>
+
+        <div class="field">
+          <label for="gender">เพศ</label>
+          <select id="gender" required>
+            <option value="male">ชาย</option>
+            <option value="female">หญิง</option>
+          </select>
+          <small class="hint">ใช้ค่าคงที่ตามสมการ</small>
+        </div>
+
+        <div class="field">
+          <label for="weight">น้ำหนัก (kg)</label>
+          <input type="number" id="weight" min="1" max="500" step="0.1" placeholder="เช่น 52.5" required />
+          <small class="hint">หน่วยกิโลกรัม</small>
+        </div>
+
+        <div class="field">
+          <label for="height">ส่วนสูง (cm)</label>
+          <input type="number" id="height" min="1" max="260" step="0.1" placeholder="เช่น 160" required />
+          <small class="hint">หน่วยเซนติเมตร</small>
+        </div>
+
+        <div class="field full">
+          <label for="activity">ระดับกิจกรรมต่อวัน</label>
+          <select id="activity" required>
+            <option value="1.2">น้อยมาก (นั่งเกือบทั้งวัน) × 1.2</option>
+            <option value="1.375">เบา (ออกกำลังกาย 1–3 วัน/สัปดาห์) × 1.375</option>
+            <option value="1.55" selected>ปานกลาง (ออกกำลังกาย 3–5 วัน/สัปดาห์) × 1.55</option>
+            <option value="1.725">หนัก (ออกกำลังกาย 6–7 วัน/สัปดาห์) × 1.725</option>
+            <option value="1.9">หนักมาก (งานใช้แรง/ซ้อมหนัก) × 1.9</option>
+          </select>
+          <small class="hint">TDEE = BMR × ตัวคูณกิจกรรม</small>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="calcBtn" type="button">วิเคราะห์</button>
+        <button class="btn ghost" id="clearBtn" type="button">ล้างค่า</button>
+      </div>
+
+      <p class="note">
+        หมายเหตุ: ผลลัพธ์เป็นการประเมินเบื้องต้น ไม่ใช่การวินิจฉัยทางการแพทย์
+      </p>
+    </section>
+
+    <section class="card" id="resultCard" hidden>
+      <h2>ผลลัพธ์การวิเคราะห์</h2>
+
+      <div class="resultGrid">
+        <div class="resultBox">
+          <div class="label">BMR (พลังงานพื้นฐาน)</div>
+          <div class="value" id="bmrValue">-</div>
+          <div class="desc">พลังงานที่ร่างกายใช้แม้นั่งเฉย ๆ</div>
+        </div>
+
+        <div class="resultBox">
+          <div class="label">TDEE (ต่อวันตามกิจกรรม)</div>
+          <div class="value" id="tdeeValue">-</div>
+          <div class="desc">แนะนำแคลอรี่ที่ควรได้รับต่อวัน</div>
+        </div>
+      </div>
+
+      <div class="mini">
+        <div>ช่วงแนะนำแบบคร่าว ๆ (±10%): <span id="rangeValue">-</span></div>
+        <div class="muted" id="statusText"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Formula: Mifflin–St Jeor • Rule-based logic</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
